@@ -12,6 +12,5 @@ return {
     vim.keymap.set('n', '[h', gitsigns.prev_hunk, { desc = 'Prev hunk' })
     vim.keymap.set('n', '<leader>hp', gitsigns.preview_hunk, { desc = 'Preview hunk' })
     vim.keymap.set({ 'n', 'v' }, '<leader>hs', gitsigns.stage_hunk, { desc = 'Stage hunk' })
-    vim.keymap.set('n', '<leader>hu', gitsigns.undo_stage_hunk, { desc = 'Undo stage hunk' })
   end,
 }
