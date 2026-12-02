@@ -74,3 +74,22 @@ vim.opt.clipboard = "unnamedplus"
 vim.opt.swapfile = false
 -- safe undo history
 vim.opt.undofile = true
+
+-- diff options: histogram algorithm + indent heuristic + intra-line matching
+vim.opt.diffopt:append({
+  "algorithm:histogram",
+  "indent-heuristic",
+  "linematch:60",
+})
+
+-- scroll top of paragraph to top of viewport (preserve cursor position)
+vim.keymap.set('n', '<leader>zt', function()
+  local view = vim.fn.winsaveview()
+  vim.cmd('keepjumps normal! {')
+  local top_line = vim.fn.line('.')
+  if top_line > 1 then
+    top_line = top_line + 1
+  end
+  view.topline = top_line
+  vim.fn.winrestview(view)
+end, { desc = 'Scroll top of paragraph to top of viewport' })
