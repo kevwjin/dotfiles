@@ -80,7 +80,7 @@ return {
     end
 
     -- rust-analyzer is provided by your Nix devshell, not Mason.
-    vim.lsp.enable("rust_analyzer")
+    require("lspconfig").rust_analyzer.setup({})
 
     vim.lsp.config("lua_ls", {
       settings = {
