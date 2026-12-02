@@ -5,10 +5,18 @@
   st = status
   cm = commit
   co = checkout
+[diff]
+  algorithm = histogram
+  colorMoved = zebra
+  mnemonicPrefix = true
 
 [credential "https://github.com"]
     helper =
-    helper = !/home/kevwjin/.nix-profile/bin/gh auth git-credential
+    helper = !{{ .chezmoi.homeDir }}/.nix-profile/bin/gh auth git-credential
 [credential "https://gist.github.com"]
     helper =
-    helper = !/home/kevwjin/.nix-profile/bin/gh auth git-credential
+    helper = !{{ .chezmoi.homeDir }}/.nix-profile/bin/gh auth git-credential
+
+# machine-local overrides, not managed by chezmoi (ignored if missing)
+[include]
+  path = ~/.gitconfig.work

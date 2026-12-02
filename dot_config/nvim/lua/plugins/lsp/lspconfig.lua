@@ -79,8 +79,57 @@ return {
       return true
     end
 
+    local function go_to_css_class_definition()
+      local line = vim.api.nvim_get_current_line()
+      local col = vim.api.nvim_win_get_cursor(0)[2] + 1
+
+      -- Check if cursor is on a className or class line
+      if not line:find("class") then
+        return false
+      end
+
+      -- Get the CSS class word directly under cursor (alphanumeric, hyphens, underscores)
+      local cword = vim.fn.expand("<cword>")
+      if not cword or cword == "" or cword == "className" or cword == "class" then
+        return false
+      end
+
+      -- Verify cursor is actually inside quotes on this line
+      local before = line:sub(1, col)
+      local q_count = select(2, before:gsub('["\'`]', ""))
+      if q_count % 2 == 0 then
+        -- Cursor is not inside an open string quote
+        return false
+      end
+
+      local ok, builtin = pcall(require, "telescope.builtin")
+      if not ok then
+        return false
+      end
+
+      local git_root = vim.fs.dirname(vim.fs.find(".git", { upward = true })[1] or "")
+      local cwd = git_root ~= "" and git_root or vim.fn.getcwd()
+
+      builtin.live_grep({
+        prompt_title = "CSS Class Definition (" .. cword .. ")",
+        cwd = cwd,
+        default_text = "." .. cword,
+        additional_args = function()
+          return { "--glob", "**/*.css", "--glob", "**/*.scss" }
+        end,
+      })
+      return true
+    end
+
     -- rust-analyzer is provided by your Nix devshell, not Mason.
     require("lspconfig").rust_analyzer.setup({})
+
+    -- Configure cssmodules_ls for JSX / TSX using Neovim 0.11+ vim.lsp.config
+    vim.lsp.config("cssmodules_ls", {
+      filetypes = { "javascriptreact", "typescriptreact" },
+      root_markers = { "pnpm-workspace.yaml", "package.json", ".git" },
+    })
+    vim.lsp.enable("cssmodules_ls")
 
     vim.lsp.config("lua_ls", {
       settings = {
@@ -109,6 +158,10 @@ return {
         opts.desc = "Show LSP definitions"
         keymap.set("n", "gd", function()
           if go_to_css_import() then
+            return
+          end
+
+          if go_to_css_class_definition() then
             return
           end
 

@@ -26,6 +26,7 @@ return {
         "ts_ls",                             -- typescript/javascript
         "gopls",                             -- go
         "cssls",                             -- css
+        "cssmodules_ls",                     -- css modules definition for jsx/tsx
         "html",                              -- html
         "bashls",                            -- bash
         "clangd",                            -- c/c++

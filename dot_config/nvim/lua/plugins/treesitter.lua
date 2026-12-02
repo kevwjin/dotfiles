@@ -19,6 +19,9 @@ return {
       autotag = {
         enable = true,
       },
+      matchup = {
+        enable = true,
+      },
       -- ensure language parser installation
       ensure_installed = {
         'json',
