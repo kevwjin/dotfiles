@@ -64,8 +64,13 @@ bindkey -e
 
 # aliases
 alias cm='chezmoi'
-alias nv='nvim'
+alias nv='nvim -c '\''lua require("core.codediff_startup").open()'\'''
+{{ if eq .chezmoi.hostname "server" -}}
+# Match the running 3.5a server until its sessions can be restarted on 3.8.
+alias tm='/nix/store/39cyncc5vcj1iqpg874wz8568nzddw5h-tmux-3.5a/bin/tmux'
+{{ else -}}
 alias tm='tmux'
+{{ end -}}
 alias g='git'
 alias t='tree -L 3'
 # Load completion for git

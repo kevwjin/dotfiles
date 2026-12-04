@@ -4,9 +4,13 @@ return {
   config = function()
     local gitsigns = require('gitsigns')
     gitsigns.setup({
+      attach_to_untracked = true,
       signcolumn = true,
       signs_staged_enable = true,
       word_diff = true,
+      preview_config = {
+        border = "single",
+      },
       diff_opts = {
         internal = true,
         algorithm = "histogram",
@@ -73,7 +77,13 @@ return {
     vim.keymap.set('n', '<leader>hi', gitsigns.preview_hunk_inline, { desc = 'Preview hunk inline' })
     vim.keymap.set('n', '<leader>hs', gitsigns.stage_hunk, { desc = 'Stage hunk' })
     vim.keymap.set('v', '<leader>hs', function()
-      gitsigns.stage_hunk({ vim.fn.line('.'), vim.fn.line('v') })
+      local range = { vim.fn.line('.'), vim.fn.line('v') }
+      local view = vim.fn.winsaveview()
+      -- Gitsigns uses an operator for repeat support; leave Visual mode first
+      -- so it does not move the cursor to the beginning of the selection.
+      vim.cmd.normal({ vim.api.nvim_replace_termcodes('<Esc>', true, false, true), bang = true })
+      gitsigns.stage_hunk(range)
+      vim.fn.winrestview(view)
     end, { desc = 'Stage selected lines' })
     vim.keymap.set('n', '<leader>hr', gitsigns.reset_hunk, { desc = 'Reset hunk' })
     vim.keymap.set('v', '<leader>hr', function()

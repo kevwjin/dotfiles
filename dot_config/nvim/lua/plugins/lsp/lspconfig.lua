@@ -14,12 +14,6 @@ return {
 
     lsp_windows.default_options.border = bordered_float.border
 
-    vim.lsp.handlers["textDocument/hover"] =
-      vim.lsp.with(vim.lsp.handlers.hover, bordered_float)
-
-    vim.lsp.handlers["textDocument/signatureHelp"] =
-      vim.lsp.with(vim.lsp.handlers.signature_help, bordered_float)
-
     local function css_import_under_cursor()
       local line = vim.api.nvim_get_current_line()
       if not line:match("^%s*import") then
@@ -200,14 +194,14 @@ return {
           end, opts)
         end
 
-        opts.desc = "Show LSP type definitions"
-        keymap.set("n", "gt", function()
-          vim.lsp.buf.type_definition({ reuse_win = true })
-        end, opts)
-
         opts.desc = "Show hover documentation"
         keymap.set("n", "K", function()
           vim.lsp.buf.hover(bordered_float)
+        end, opts)
+
+        opts.desc = "Show signature help"
+        keymap.set("i", "<C-s>", function()
+          vim.lsp.buf.signature_help(bordered_float)
         end, opts)
 
         opts.desc = "See available code actions"

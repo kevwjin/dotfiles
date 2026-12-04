@@ -41,6 +41,8 @@ return {
         fg = border_fg,
         bg = normal_bg,
       })
+      -- Neutral sidebar selection; retain each filename and status foreground.
+      vim.api.nvim_set_hl(0, "CodeDiffExplorerSelected", { bg = "#d0d0d0" })
     end
 
     vim.opt.termguicolors = true

@@ -1,0 +1,61 @@
+gui:
+  nerdFontsVersion: "3"
+  showFileIcons: true
+  showNumstatInFilesView: true
+  showRandomTip: false
+  showDivergenceFromBaseBranch: arrowAndNumber
+  sidePanelWidth: 0.28
+  filterMode: fuzzy
+  scrollOffMargin: 4
+  commitHashLength: 7
+
+  # PaperColor Light palette
+  theme:
+    activeBorderColor:
+      - "#005f87"
+      - bold
+    inactiveBorderColor:
+      - "#878787"
+    searchingActiveBorderColor:
+      - "#0087af"
+      - bold
+    optionsTextColor:
+      - "#005faf"
+    selectedLineBgColor:
+      - "#d0d0d0"
+    inactiveViewSelectedLineBgColor:
+      - "#e4e4e4"
+    cherryPickedCommitFgColor:
+      - "#8700af"
+    cherryPickedCommitBgColor:
+      - "#e4e4e4"
+    markedBaseCommitFgColor:
+      - "#444444"
+    markedBaseCommitBgColor:
+      - "#ffd787"
+    unstagedChangesColor:
+      - "#af0000"
+    defaultFgColor:
+      - "#444444"
+
+    branchColorPatterns:
+      "^(main|master)$": "#005faf"
+      "^(feature|feat)/": "#008700"
+      "^(fix|bugfix|hotfix)/": "#af0000"
+
+git:
+  diffRenderers:
+    - colorArg: always
+      command: delta --light --paging=never --line-numbers
+
+keybinding:
+  universal:
+    prevPage: "K"
+    nextPage: "J"
+    scrollUpMain-alt1: "<disabled>"
+    scrollDownMain-alt1: "<disabled>"
+
+# Copy through SSH to the local terminal using OSC 52.
+os:
+  copyToClipboardCmd: >-
+    printf "\033]52;c;%s\a" "$(printf %s {{text}} | base64 -w 0)" > /dev/tty

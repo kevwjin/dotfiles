@@ -67,8 +67,11 @@ vim.api.nvim_create_autocmd('BufWritePre', {
 vim.cmd([[autocmd FileType * set formatoptions-=ro]])
 
 -- allow copy and paste to and from nvim
+-- Explicitly opt in over SSH: unnamedplus disables automatic OSC 52 detection.
+if vim.env.SSH_CONNECTION or vim.env.SSH_TTY then
+  vim.g.clipboard = 'osc52'
+end
 vim.opt.clipboard = "unnamedplus"
--- vim.opt.clipboard:append("unnamedplus")
 
 -- disable swap files
 vim.opt.swapfile = false
